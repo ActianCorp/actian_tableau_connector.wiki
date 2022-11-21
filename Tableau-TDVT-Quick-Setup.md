@@ -37,8 +37,6 @@ The workspace directory needs to be a subdirectory of the base directory.
 
 4. Change to directory `connector-plugin-sdk/tdvt`
 
-**_TODO: Replace steps 5 and 6 with instead doing setup with `-e`_**
-
 5. Create archive package (ignore "Error while finding module specification...")
 ```
     python -m setup.py sdist --formats gztar
@@ -58,8 +56,6 @@ python -m pip list
 
     https://github.com/clach04/connector-plugin-sdk/tree/actian/tests/datasets/TestV1/actian
     Reference to original: https://github.com/tableau/connector-plugin-sdk/tree/master/tests/datasets/TestV1
-
-**_TODO: Move test data into this Actian connector repo_**
 
 9. Return to the base directory and create a workspace directory (use any unique name).
 
