@@ -1,6 +1,4 @@
-## Tableau TDVT Quick Setup
-
-Concise steps for installing, configuring, and running the Tableau TDVT test suite on Windows 10.
+## Concise steps for installing, configuring, and running the Tableau TDVT test suite on Windows 10
 
 Reference to Tableau TDVT setup instructions: https://tableau.github.io/connector-plugin-sdk/docs/tdvt
 
@@ -11,8 +9,8 @@ These steps have been verified to work with:
 - Actian Ingres 11.2  
 
 Assumptions:
-  - The git client is installed locally on Windows
-  - Tableau Desktop is installed
+  - The git client is installed locally on Windows.
+  - Tableau Desktop is installed.
 
 ## Steps
 
@@ -22,13 +20,13 @@ The workspace directory needs to be a subdirectory of the base directory.
 
 1. Create a base directory and change to this directory.
 
-2. Create and activate a python virtual environment  
+2. Create and activate a python virtual environment.   
 ```
     python -m venv .venv  
     .venv\Scripts\activate.bat  
 ```
 
-(Optional) Update pip version:  `python -m pip install --upgrade pip`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; _(Optional) Update pip version:  `python -m pip install --upgrade pip`_
 
 3. Clone the connector-plugin-sdk.
 ```
@@ -37,7 +35,7 @@ The workspace directory needs to be a subdirectory of the base directory.
 
 4. Change to directory `connector-plugin-sdk/tdvt`
 
-5. Create archive package (ignore "Error while finding module specification...")
+5. Create archive package (ignore "Error while finding module specification...").  
 ```
     python -m setup.py sdist --formats gztar
 ```
@@ -47,7 +45,7 @@ The workspace directory needs to be a subdirectory of the base directory.
     python -m pip install tdvt-2.7.0.tar.gz
 ```
 
-7. Verify the tdvt package is installed
+7. Verify the tdvt package is installed.  
 ```
 python -m pip list
 ```
@@ -83,7 +81,7 @@ python -m pip list
 ```
 
 15. Add the data source.  
-     Set password now (or optionally later)  
+     Set password now (or optionally later).  
      Skip logical config for now. Dealt with in next step.    
 
 ```
@@ -102,24 +100,24 @@ python -m pip list
      tablePrefix = [mhabiger].
 ```
 
-#### Reminder: Tests must be generated and run from the workspace directory
+**_Reminder: Tests must be generated and run from the workspace directory._**  
 
-17. Re-Generate tests
+17. Re-Generate tests  
 ```
      python -m tdvt.tdvt run <dsname> --generate
 ```
 
-18. List tests
+18. List tests  
 ```
      python -m tdvt.tdvt list <dsname>
 ```
 
-19. Run smoke tests
+19. Run smoke tests  
 ```
      python -m tdvt.tdvt run <dsname> --verify 
 ```
 
-20. Run full test suite
+20. Run full test suite  
 ```
      python -m tdvt.tdvt run <dsname>
 ```
