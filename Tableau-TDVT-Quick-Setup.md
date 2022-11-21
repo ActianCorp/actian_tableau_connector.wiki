@@ -12,7 +12,7 @@ Assumptions:
   - The git client is installed locally on Windows.
   - Tableau Desktop is installed.
 
-## Steps
+### Steps
 
 Note the distinction between the "base" directory and the "workspace" directory.
 The workspace directory needs to be a subdirectory of the base directory.
