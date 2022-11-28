@@ -61,28 +61,30 @@ The workspace directory needs to be a subdirectory of the base directory.
    TAB_CLI_EXE_X64 = C:\Program Files\Tableau\Tableau 2022.2\bin\tabquerytool.exe
 ```
 
-11. Start Tableau Desktop and follow [connector_plugin-sdk](https://tableau.github.io/connector-plugin-sdk/docs/tdvt#test-a-new-data-source) instructions under section "Test a new data source".  
+11. Ensure your packaged or under development connector is present in the correct location.  See [reference](https://tableau.github.io/connector-plugin-sdk/docs/run-taco) for more information.  
+
+12. Start Tableau Desktop and follow [connector_plugin-sdk](https://tableau.github.io/connector-plugin-sdk/docs/tdvt#test-a-new-data-source) instructions under section "Test a new data source".  
      a. Save tds files to `<workspace>/tds` directory.  
      b. Use data source file names: `cast_calcs.<dsname>.tds`, `Staples.<dsname>.tds`  
 
-12. Run the TDVT `generate` command from workspace directory to update config files.
+13. Run the TDVT `generate` command from workspace directory to update config files.
 ```
    python -m tdvt.tdvt run <dsname> --generate
 ```
 
-13. Check the logical configs list to see whether any of the existing configs match the schema and case used for your TDVT test table names. Remember this information.  
+14. Check the logical configs list to see whether any of the existing configs match the schema and case used for your TDVT test table names. Remember this information.  
 ```
    python -m tdvt.tdvt list-logical-configs
 ```
 
-14. Add the data source.  
+15. Add the data source.  
     a. Set password now (or optionally later).  
     b. (Reference the prior step) If the schema and case of your TDVT test table names matches one of the existing logical configs, use that config name when prompted. Otherwise, skip setting the logical config for now and handle it in the next step.    
 ```
    python -m tdvt.tdvt action --add_ds <dsname>
 ```
 
-15. _Perform this step only if a logical config was not selected in the last step._  
+16. _Perform this step only if a logical config was not selected in the last step._  
     Edit `config/<dsname>.ini` file and add the following logical config.  
     Use any unique name in place of `labelxyz` and ensure the value of `myschema` matches your actual table schema.  
 ```
@@ -99,22 +101,22 @@ The workspace directory needs to be a subdirectory of the base directory.
 
 **_Reminder: Tests must be generated and run from the workspace directory._**  
 
-16. Re-Generate tests  
+17. Re-Generate tests  
 ```
    python -m tdvt.tdvt run <dsname> --generate
 ```
 
-17. List tests  
+18. List tests  
 ```
    python -m tdvt.tdvt list <dsname>
 ```
 
-18. Run smoke tests  
+19. Run smoke tests  
 ```
    python -m tdvt.tdvt run <dsname> --verify 
 ```
 
-19. Run full test suite  
+20. Run full test suite  
 ```
    python -m tdvt.tdvt run <dsname>
 ```
