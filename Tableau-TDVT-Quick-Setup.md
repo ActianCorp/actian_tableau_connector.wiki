@@ -50,10 +50,7 @@ The workspace directory needs to be a subdirectory of the base directory.
 python -m pip list
 ```
 
-8. Ensure tdvt database data is loaded from:  
-
-    https://github.com/clach04/connector-plugin-sdk/tree/actian/tests/datasets/TestV1/actian
-    Reference to original: https://github.com/tableau/connector-plugin-sdk/tree/master/tests/datasets/TestV1
+8. Ensure tdvt database data is loaded. See [instructions](https://github.com/ActianCorp/actian_tableau_connector/blob/master/tests/datasets/TestV1/actian/README.md) (based on [original](https://github.com/tableau/connector-plugin-sdk/tree/master/tests) tests).  
 
 9. Return to the base directory and create a workspace directory (use any unique name).
 
