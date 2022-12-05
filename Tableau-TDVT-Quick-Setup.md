@@ -5,7 +5,7 @@ Reference to Tableau TDVT setup instructions: https://tableau.github.io/connecto
 These steps have been verified to work with:  
 - ODBC connector **actian_odbc.taco** (Manifest-Version: 1.0)  
 - JDBC connector **actian_jdbc.taco** (Manifest-Version: 1.0)  
-- Tableau Desktop 2022.2  
+- Tableau Desktop 2022.2.2  
 - Actian Ingres 11.2  
 
 Assumptions:
